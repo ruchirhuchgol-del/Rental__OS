@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4F46E5",
+              "primary-container": "#E0E7FF",
+              "on-primary": "#FFFFFF",
+              "secondary": "#006e2f",
+              "outline-variant": "#c7c4d8",
+              "on-primary-fixed": "#0f0069",
+              "on-secondary-container": "#007432",
+              "surface-container-highest": "#dce2f7",
+              "on-tertiary-container": "#ffd0cc",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#3730A3",
+              "inverse-primary": "#c3c0ff",
+              "primary-fixed": "#e2dfff",
+              "inverse-surface": "#293040",
+              "outline": "#777587",
+              "tertiary-fixed": "#ffdad7",
+              "on-surface-variant": "#464555",
+              "background": "#F9FAFB",
+              "on-secondary-fixed": "#002109",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#6bff8f",
+              "on-primary-fixed-variant": "#3323cc",
+              "surface-tint": "#4F46E5",
+              "surface-container-high": "#E5E7EB",
+              "secondary-fixed-dim": "#4ae176",
+              "surface-container-low": "#F3F4F6",
+              "on-surface": "#111827",
+              "on-background": "#111827",
+              "on-secondary-fixed-variant": "#005321",
+              "surface-bright": "#ffffff",
+              "surface-variant": "#F3F4F6",
+              "on-tertiary-fixed-variant": "#930013",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#F3F4F6",
+              "on-tertiary": "#ffffff",
+              "tertiary": "#960014",
+              "secondary-container": "#6bff8f",
+              "surface": "#ffffff",
+              "on-error-container": "#93000a",
+              "inverse-on-surface": "#edf0ff",
+              "primary-fixed-dim": "#c3c0ff",
+              "on-tertiary-fixed": "#410004",
+              "tertiary-container": "#bc1d25",
+              "error": "#EF4444",
+              "surface-dim": "#E5E7EB"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {
+              "DEFAULT": "4px",
+              "lg": "8px",
+              "xl": "12px",
+              "2xl": "16px",
+              "full": "9999px"
+            },
+            boxShadow: {
+              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+              'primary-glow': '0 10px 25px -5px rgba(79, 70, 229, 0.3)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen pb-32">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl flex justify-between items-center px-6 py-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-100 active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface" data-icon="close">close</span>
+</button>
+<h1 class="font-headline font-bold text-lg text-on-surface tracking-tight">Add Expense</h1>
+<div class="w-10"></div>
+</header>
+<main class="pt-24 px-6 max-w-md mx-auto">
+<!-- Large Numeric Input Section -->
+<section class="mb-8 text-center">
+<label class="font-label text-[10px] uppercase tracking-[0.2em] text-outline font-bold mb-4 block">Enter Amount</label>
+<div class="flex items-center justify-center gap-3">
+<span class="font-headline text-5xl font-extrabold text-primary">₹</span>
+<input autofocus="" class="w-full max-w-[240px] bg-transparent border-none text-center font-headline text-7xl font-extrabold focus:ring-0 placeholder:text-slate-200 text-on-surface p-0" placeholder="0" type="text"/>
+</div>
+</section>
+<!-- Form Section -->
+<div class="space-y-6">
+<!-- Description Input -->
+<div class="space-y-1.5">
+<label class="font-label text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider ml-1">Description</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-slate-100 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-primary/20 focus:border-primary text-on-surface placeholder:text-outline/40 font-medium transition-all shadow-soft" placeholder="e.g., Dinner at Soho" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/40" data-icon="notes">notes</span>
+</div>
+</div>
+<!-- Category Selection -->
+<div class="space-y-3">
+<label class="font-label text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider ml-1">Select Category</label>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2 px-1">
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-primary text-on-primary font-label text-sm font-semibold shadow-primary-glow transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="shopping_cart">shopping_cart</span>
+                    Groceries
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="lightbulb">lightbulb</span>
+                    Utilities
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="home">home</span>
+                    Rent
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="restaurant">restaurant</span>
+                    Dining
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="flight">flight</span>
+                    Travel
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="medical_services">medical_services</span>
+                    Medical
+                </button>
+<button class="flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-100 text-on-surface-variant font-label text-sm font-semibold hover:bg-slate-50 transition-all shadow-soft">
+<span class="material-symbols-outlined text-lg" data-icon="more_horiz">more_horiz</span>
+                    Others
+                </button>
+</div>
+</div>
+<!-- Split Type -->
+<div class="space-y-3">
+<label class="font-label text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider ml-1">Split Method</label>
+<div class="bg-surface-container-low p-1.5 rounded-2xl flex items-center shadow-inner">
+<button class="flex-1 py-3 rounded-xl bg-white shadow-soft font-label text-sm font-bold text-primary transition-all">Equal</button>
+<button class="flex-1 py-3 rounded-xl font-label text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="tune">tune</span>
+                    Custom
+                </button>
+</div>
+</div>
+<!-- Member Selection Section -->
+<div class="space-y-4">
+<div class="flex justify-between items-center ml-1">
+<label class="font-label text-xs font-bold text-on-surface-variant/80 uppercase tracking-wider">Include Members</label>
+<button class="text-[10px] uppercase tracking-widest text-primary font-extrabold hover:underline">Select None</button>
+</div>
+<!-- Quick Search for Members -->
+<div class="relative">
+<input class="w-full bg-surface-container-low/50 border-none rounded-2xl px-10 py-3 text-sm focus:ring-1 focus:ring-primary/30 placeholder:text-outline/50" placeholder="Search members..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline/50 text-xl" data-icon="search">search</span>
+</div>
+<div class="space-y-3">
+<!-- Member Card 1 -->
+<div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-soft">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Arjun Mehta" class="w-12 h-12 rounded-2xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzak6NVTxiclSNiCDfA7KJCytvUgrmHquqmJ2X9yi0-DHuTnNAiwv6LhsgmE4xDO8hld8eYwDkN42SpRBcuwItHrv9v48i-XOjyTd8uz6W3oGxNCB5tYs7ueEdN61LHLnA15yFE5K_bA7oBLiyQ5mNK1ZQX5qJomgMwKvDf76YZJZZ5Mk0JPHVvrM3mcv9Xaa0wlvxVhPLbb7X-gDIZWIGva27chofZGWGvErROqMh1O1Qju8btjxcsFWWNkoU4BIgLEmXLE-TdaUw"/>
+</div>
+<div>
+<h4 class="font-headline text-sm font-bold text-on-surface">Arjun Mehta</h4>
+<p class="font-body text-xs text-outline">You</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px] font-bold" data-icon="check">check</span>
+</div>
+</div>
+<!-- Member Card 2 -->
+<div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-soft">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Priya Sharma" class="w-12 h-12 rounded-2xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7IE2PcjJSmndrZh_f4WARzIp5EGA-QaaFmmDpWX5vD5jRCdXKtBys4ohP4r--WXQ9WweNCTsJZTGqg3pkolXn3WCvE19O69zGiEZxrItk72cXUa1qxOYAmqhIADez51aFJqNE_41uhtn7Zzt3nYv5xxlfqCL9ZZEOdDmjTW-yBXu8TQYrO_SSn6CjUfkAyWhD8vpQvK3PNEoMEGzO4IQGgSz5lffNPdTPK2mg7cxT3PoszJmFSk75SEL1DblQbHE9bW8SAu6H2UJE"/>
+</div>
+<div>
+<h4 class="font-headline text-sm font-bold text-on-surface">Priya Sharma</h4>
+<p class="font-body text-xs text-outline italic">Member</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px] font-bold" data-icon="check">check</span>
+</div>
+</div>
+<!-- Member Card 3 -->
+<div class="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-2xl shadow-soft">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Rohan Das" class="w-12 h-12 rounded-2xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkkNtr5jY_4iwVIH1S8RKGu70zDNaEtcZ9_XRqYQInL168RORpjTQ-cEnNjwp1hlEFEZpzTWUotKD8JapASDjAY9Thduke4GyI_gnskM8GgN3qd9B3CdkORvXIhTbzd_uF2wnOmTlDD1xfIsOrQK43bLpR6cyslpQZGCSv3XR7kaHaQOq20BoQTfFOxenoSZ-7jkbXXw20dq-ttLBo0W4dwVCbFsF76ulAzDrkNNBkutjC4RKuPV_f9xFn1cP7Zn8gyUmge5qr0MZu"/>
+</div>
+<div>
+<h4 class="font-headline text-sm font-bold text-on-surface">Rohan Das</h4>
+<p class="font-body text-xs text-outline italic">Member</p>
+</div>
+</div>
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px] font-bold" data-icon="check">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Date Display -->
+<div class="flex items-center justify-between p-5 bg-primary-container/30 border border-primary-container/50 rounded-2xl">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shadow-soft">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_month">calendar_month</span>
+</div>
+<div>
+<span class="font-label text-[10px] uppercase tracking-wider text-primary/70 block font-bold">Expense Date</span>
+<span class="font-body text-sm font-bold text-on-primary-container">Today, Oct 24</span>
+</div>
+</div>
+<button class="text-primary font-label text-xs font-extrabold uppercase bg-white px-3 py-1.5 rounded-lg shadow-soft border border-primary/10">Change</button>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background via-background to-transparent pointer-events-none">
+<button class="pointer-events-auto w-full bg-primary text-on-primary font-headline text-lg font-bold py-5 rounded-2xl shadow-primary-glow active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined" data-icon="done_all">done_all</span>
+        Add Expense
+    </button>
+</div>
+</body></html>

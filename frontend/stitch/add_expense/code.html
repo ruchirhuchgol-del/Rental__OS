@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#006e2f",
+            "outline-variant": "#c7c4d8",
+            "on-primary-fixed": "#0f0069",
+            "on-secondary-container": "#007432",
+            "surface-container-highest": "#dce2f7",
+            "on-tertiary-container": "#ffd0cc",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "on-primary": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "inverse-primary": "#c3c0ff",
+            "primary-fixed": "#e2dfff",
+            "inverse-surface": "#293040",
+            "outline": "#777587",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#464555",
+            "background": "#f9f9ff",
+            "on-secondary-fixed": "#002109",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#6bff8f",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface-tint": "#4d44e3",
+            "surface-container-high": "#e1e8fd",
+            "secondary-fixed-dim": "#4ae176",
+            "surface-container-low": "#f1f3ff",
+            "primary": "#3525cd",
+            "on-surface": "#141b2b",
+            "on-background": "#141b2b",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-bright": "#f9f9ff",
+            "surface-variant": "#dce2f7",
+            "on-tertiary-fixed-variant": "#930013",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#e9edff",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#960014",
+            "secondary-container": "#6bff8f",
+            "surface": "#f9f9ff",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#edf0ff",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-tertiary-fixed": "#410004",
+            "tertiary-container": "#bc1d25",
+            "error": "#ba1a1a",
+            "primary-container": "#4f46e5",
+            "surface-dim": "#d3daef"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+
+<body class="bg-background font-body text-on-surface min-h-screen pb-24">
+  <!-- Top Navigation Anchor (Manual suppression for task focus - Back action instead) -->
+  <header class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl flex justify-between items-center px-6 py-4">
+    <button
+      class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-slate-200/50 active:scale-95 duration-200">
+      <span class="material-symbols-outlined text-on-surface" data-icon="close">close</span>
+    </button>
+    <h1 class="font-headline font-bold text-xl text-slate-900 tracking-tight">Add Expense</h1>
+    <div class="w-10"></div> <!-- Spacer for centering -->
+  </header>
+  <main class="pt-20 px-6 max-w-md mx-auto">
+    <!-- Large Numeric Input Section -->
+    <section class="mt-8 mb-10 text-center">
+      <label class="font-label text-xs uppercase tracking-[0.15em] text-outline mb-2 block">Enter Amount</label>
+      <div class="flex items-center justify-center gap-2 group">
+        <span class="font-headline text-4xl font-bold text-primary">₹</span>
+        <input autofocus=""
+          class="w-full max-w-[200px] bg-transparent border-none text-center font-headline text-6xl font-bold focus:ring-0 placeholder:text-slate-200 text-on-surface"
+          placeholder="0" type="text" />
+      </div>
+    </section>
+    <!-- Form Section -->
+    <div class="space-y-8">
+      <!-- Description Input -->
+      <div class="space-y-1.5">
+        <label class="font-label text-sm font-semibold text-on-surface-variant ml-1">Description</label>
+        <div class="relative">
+          <input
+            class="w-full bg-surface-container-low border-none rounded-2xl px-5 py-4 focus:ring-2 focus:ring-primary text-on-surface placeholder:text-outline/60 font-medium transition-all"
+            placeholder="e.g., Electricity Bill" type="text" />
+          <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline/40"
+            data-icon="edit_note">edit_note</span>
+        </div>
+      </div>
+      <!-- Category Chips -->
+      <div class="space-y-3">
+        <label class="font-label text-sm font-semibold text-on-surface-variant ml-1">Select Category</label>
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <button
+            class="flex-shrink-0 px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-sm font-medium transition-all">Groceries</button>
+          <button
+            class="flex-shrink-0 px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm font-medium hover:bg-surface-container-highest transition-all">Utilities</button>
+          <button
+            class="flex-shrink-0 px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm font-medium hover:bg-surface-container-highest transition-all">Rent</button>
+          <button
+            class="flex-shrink-0 px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm font-medium hover:bg-surface-container-highest transition-all">Dining</button>
+          <button
+            class="flex-shrink-0 px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-sm font-medium hover:bg-surface-container-highest transition-all">Others</button>
+        </div>
+      </div>
+      <!-- Split Toggle -->
+      <div class="space-y-3">
+        <div class="flex justify-between items-center mb-1">
+          <label class="font-label text-sm font-semibold text-on-surface-variant ml-1">Split Type</label>
+        </div>
+        <div class="bg-surface-container-low p-1.5 rounded-2xl flex items-center">
+          <button
+            class="flex-1 py-2.5 rounded-xl bg-surface-container-lowest shadow-sm font-label text-sm font-semibold text-primary transition-all">Equal</button>
+          <button
+            class="flex-1 py-2.5 rounded-xl font-label text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all">Custom</button>
+        </div>
+      </div>
+      <!-- Member List -->
+      <div class="space-y-4">
+        <div class="flex justify-between items-end ml-1">
+          <label class="font-label text-sm font-semibold text-on-surface-variant">Include Members</label>
+          <span class="font-label text-[10px] uppercase tracking-wider text-primary font-bold">Select All</span>
+        </div>
+        <div class="space-y-3">
+          <!-- Member Card 1 -->
+          <div
+            class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl group transition-all">
+            <div class="flex items-center gap-4">
+              <div class="relative">
+                <img alt="Arjun Mehta avatar" class="w-12 h-12 rounded-xl object-cover"
+                  data-alt="Portrait of a young professional man"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzak6NVTxiclSNiCDfA7KJCytvUgrmHquqmJ2X9yi0-DHuTnNAiwv6LhsgmE4xDO8hld8eYwDkN42SpRBcuwItHrv9v48i-XOjyTd8uz6W3oGxNCB5tYs7ueEdN61LHLnA15yFE5K_bA7oBLiyQ5mNK1ZQX5qJomgMwKvDf76YZJZZ5Mk0JPHVvrM3mcv9Xaa0wlvxVhPLbb7X-gDIZWIGva27chofZGWGvErROqMh1O1Qju8btjxcsFWWNkoU4BIgLEmXLE-TdaUw" />
+                <div
+                  class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[12px] text-white" data-icon="check"
+                    data-weight="fill">check</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-headline text-sm font-semibold text-on-surface">Arjun Mehta</h4>
+                <p class="font-body text-xs text-outline italic">Paying for himself</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+          <!-- Member Card 2 -->
+          <div
+            class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl group transition-all">
+            <div class="flex items-center gap-4">
+              <div class="relative">
+                <img alt="Priya Sharma avatar" class="w-12 h-12 rounded-xl object-cover"
+                  data-alt="Portrait of a young woman smiling"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7IE2PcjJSmndrZh_f4WARzIp5EGA-QaaFmmDpWX5vD5jRCdXKtBys4ohP4r--WXQ9WweNCTsJZTGqg3pkolXn3WCvE19O69zGiEZxrItk72cXUa1qxOYAmqhIADez51aFJqNE_41uhtn7Zzt3nYv5xxlfqCL9ZZEOdDmjTW-yBXu8TQYrO_SSn6CjUfkAyWhD8vpQvK3PNEoMEGzO4IQGgSz5lffNPdTPK2mg7cxT3PoszJmFSk75SEL1DblQbHE9bW8SAu6H2UJE" />
+                <div
+                  class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[12px] text-white" data-icon="check"
+                    data-weight="fill">check</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-headline text-sm font-semibold text-on-surface">Priya Sharma</h4>
+                <p class="font-body text-xs text-outline italic">Split equally</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+          <!-- Member Card 3 -->
+          <div
+            class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl group transition-all">
+            <div class="flex items-center gap-4">
+              <div class="relative">
+                <img alt="Rohan Das avatar" class="w-12 h-12 rounded-xl object-cover"
+                  data-alt="Portrait of a man with glasses"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkkNtr5jY_4iwVIH1S8RKGu70zDNaEtcZ9_XRqYQInL168RORpjTQ-cEnNjwp1hlEFEZpzTWUotKD8JapASDjAY9Thduke4GyI_gnskM8GgN3qd9B3CdkORvXIhTbzd_uF2wnOmTlDD1xfIsOrQK43bLpR6cyslpQZGCSv3XR7kaHaQOq20BoQTfFOxenoSZ-7jkbXXw20dq-ttLBo0W4dwVCbFsF76ulAzDrkNNBkutjC4RKuPV_f9xFn1cP7Zn8gyUmge5qr0MZu" />
+                <div
+                  class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary rounded-full border-2 border-surface-container-lowest flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[12px] text-white" data-icon="check"
+                    data-weight="fill">check</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-headline text-sm font-semibold text-on-surface">Rohan Das</h4>
+                <p class="font-body text-xs text-outline italic">Split equally</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill"
+              style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+        </div>
+      </div>
+      <!-- Date/Meta Section (Asymmetric Detail) -->
+      <div class="flex items-center gap-3 p-4 bg-surface-container-low rounded-2xl">
+        <div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface-variant"
+            data-icon="calendar_today">calendar_today</span>
+        </div>
+        <div class="flex-1">
+          <span class="font-label text-[10px] uppercase tracking-wider text-outline block">Expense Date</span>
+          <span class="font-body text-sm font-semibold text-on-surface">Today, Oct 24, 2023</span>
+        </div>
+        <button class="text-primary font-label text-xs font-bold uppercase">Change</button>
+      </div>
+    </div>
+  </main>
+  <!-- Bottom Action Bar (Contextual FAB replacement) -->
+  <div class="fixed bottom-0 left-0 w-full p-6 bg-gradient-to-t from-background via-background/90 to-transparent">
+    <button
+      class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline text-lg font-bold py-5 rounded-2xl shadow-xl shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+      <span class="material-symbols-outlined" data-icon="add_task">add_task</span>
+      Add Expense
+    </button>
+  </div>
+</body>
+
+</html>

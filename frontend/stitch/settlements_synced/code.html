@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rental Living OS - Settlements</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#6bff8f",
+              "secondary-container": "#6bff8f",
+              "surface-tint": "#4d44e3",
+              "background": "#f9f9ff",
+              "inverse-primary": "#c3c0ff",
+              "outline": "#777587",
+              "tertiary": "#960014",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#ffd0cc",
+              "primary-container": "#4f46e5",
+              "on-primary-fixed-variant": "#3323cc",
+              "on-secondary-fixed": "#002109",
+              "surface-dim": "#d3daef",
+              "on-primary-container": "#dad7ff",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#e2dfff",
+              "outline-variant": "#c7c4d8",
+              "tertiary-fixed": "#ffdad7",
+              "on-primary-fixed": "#0f0069",
+              "on-error-container": "#93000a",
+              "on-background": "#141b2b",
+              "surface-container-highest": "#dce2f7",
+              "on-secondary-fixed-variant": "#005321",
+              "on-tertiary-fixed-variant": "#930013",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-primary": "#ffffff",
+              "secondary": "#006e2f",
+              "inverse-on-surface": "#edf0ff",
+              "tertiary-container": "#bc1d25",
+              "inverse-surface": "#293040",
+              "on-secondary-container": "#007432",
+              "on-error": "#ffffff",
+              "surface": "#f9f9ff",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "primary": "#3525cd",
+              "on-surface": "#141b2b",
+              "error": "#ba1a1a",
+              "surface-variant": "#dce2f7",
+              "surface-container": "#e9edff",
+              "primary-fixed-dim": "#c3c0ff",
+              "secondary-fixed-dim": "#4ae176",
+              "surface-container-low": "#f1f3ff",
+              "surface-container-high": "#e1e8fd",
+              "on-tertiary-fixed": "#410004",
+              "on-surface-variant": "#464555",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      body {
+        min-height: max(884px, 100dvh);
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50 bg-[#f9f9ff] dark:bg-slate-950">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/15 transition-all active:opacity-80 active:scale-95">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdeNoSv2BMknfeCRH9gYtVliYjLTUFT8dySwuQSuCTwIGnDuMSddz1ucY70Ob87QptaFkcCWeryEszhtUDSSe27ccbw2d_Hri--68AKlYqRXUIN0cfTZ1MydnlWUVKIDLstw9YhKxTiH0WLo7vBl3PK5iqp6G6V6vE-Dm9X3dQvicoCyzxff4m5zmhHTtmmHvzQuLNsDahL0c4IETsZfYrQ8P6JZeHKLBoJ-L9v5L5stAaN--QLI4Kpv_HDhorr3I7xGGRATebaQH9"/>
+</div>
+<span class="font-['Manrope'] font-bold text-xl text-[#3525cd] dark:text-[#4f46e5]">Rental Living OS</span>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:opacity-80 active:scale-95 text-[#3525cd] dark:text-[#4f46e5]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="flex-1 px-6 pb-32 max-w-2xl mx-auto w-full">
+<!-- Hero Summary Section -->
+<section class="mt-8 mb-10">
+<div class="bg-primary bg-gradient-to-br from-primary to-primary-container rounded-[2rem] p-8 shadow-[0_20px_40px_rgba(53,37,205,0.15)] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="relative z-10">
+<p class="text-on-primary/70 font-label text-sm uppercase tracking-widest mb-2">Debt Simplification Active</p>
+<h1 class="font-headline text-3xl font-bold text-white leading-tight mb-6">Settle all in 2 payments</h1>
+<div class="flex gap-4 items-center">
+<div class="flex-1 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+<p class="text-white/60 text-xs mb-1">Total to Pay</p>
+<p class="font-headline text-xl font-bold text-white">₹1,500</p>
+</div>
+<div class="flex-1 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+<p class="text-white/60 text-xs mb-1">Total to Receive</p>
+<p class="font-headline text-xl font-bold text-white text-secondary-fixed">₹700</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Settlement Actions -->
+<div class="space-y-6">
+<h2 class="font-headline text-xl text-on-background font-semibold px-1">Pending Actions</h2>
+<!-- Payment Out Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-4 border-l-4 border-tertiary shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="north_east">north_east</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">Pay Rahul</p>
+<p class="text-on-surface-variant text-sm">Rent Adjustment</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-xl text-tertiary">₹1,500</p>
+<p class="text-[10px] text-tertiary font-medium uppercase tracking-tighter">You Owe</p>
+</div>
+</div>
+<button class="w-full bg-primary bg-gradient-to-r from-primary to-primary-container text-white py-4 rounded-xl font-label font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+                    Pay via UPI
+                </button>
+</div>
+<!-- Payment In Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 flex flex-col gap-4 border-l-4 border-secondary shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="south_west">south_west</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">Aman owes you</p>
+<p class="text-on-surface-variant text-sm">Grocery Split</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-xl text-secondary">₹700</p>
+<p class="text-[10px] text-secondary font-medium uppercase tracking-tighter">You are owed</p>
+</div>
+</div>
+<button class="w-full bg-surface-container-high text-on-primary-fixed-variant py-4 rounded-xl font-label font-semibold flex items-center justify-center gap-2 hover:bg-surface-container-highest transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm" data-icon="notifications_active">notifications_active</span>
+                    Send Reminder
+                </button>
+</div>
+<!-- Algorithm Insight Info -->
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 mt-8">
+<div class="flex gap-4 items-start">
+<div class="text-primary mt-1">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-on-surface text-sm mb-1">Debt Simplification Applied</h3>
+<p class="text-on-surface-variant text-xs leading-relaxed">We've recalculated 8 individual transactions across your group to provide the most efficient path to zero. Settling these two will clear all your balances.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl border-t border-[#c7c4d8]/15 shadow-[0_-8px_32px_rgba(20,27,43,0.06)] rounded-t-[1.5rem]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Expenses</span>
+</a>
+<!-- ACTIVE TAB: Settle -->
+<a class="flex flex-col items-center justify-center bg-[#f1f3ff] dark:bg-[#4f46e5]/20 text-[#3525cd] dark:text-[#e1e8fd] rounded-2xl px-3 py-1.5 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="handshake" style="font-variation-settings: 'FILL' 1;">handshake</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Settle</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Members</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Contracts</span>
+</a>
+</nav>
+</body></html>

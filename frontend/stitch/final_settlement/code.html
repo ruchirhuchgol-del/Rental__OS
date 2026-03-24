@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Final Settlement | Rental Living OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary": "#960014",
+              "inverse-surface": "#293040",
+              "surface-tint": "#4d44e3",
+              "secondary-fixed": "#6bff8f",
+              "on-primary-container": "#dad7ff",
+              "surface-dim": "#d3daef",
+              "on-secondary-container": "#007432",
+              "surface-container": "#e9edff",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#141b2b",
+              "surface-bright": "#f9f9ff",
+              "surface-container-low": "#f1f3ff",
+              "secondary-container": "#6bff8f",
+              "primary-fixed": "#e2dfff",
+              "background": "#f9f9ff",
+              "inverse-on-surface": "#edf0ff",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e1e8fd",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#dce2f7",
+              "on-secondary-fixed-variant": "#005321",
+              "outline": "#777587",
+              "on-surface-variant": "#464555",
+              "tertiary-fixed": "#ffdad7",
+              "surface-variant": "#dce2f7",
+              "on-tertiary-container": "#ffd0cc",
+              "on-primary-fixed": "#0f0069",
+              "on-background": "#141b2b",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#410004",
+              "tertiary-container": "#bc1d25",
+              "on-primary-fixed-variant": "#3323cc",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "primary": "#3525cd",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#4ae176",
+              "primary-fixed-dim": "#c3c0ff",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#c3c0ff",
+              "primary-container": "#4f46e5",
+              "secondary": "#006e2f",
+              "outline-variant": "#c7c4d8",
+              "on-secondary-fixed": "#002109"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f9f9ff] flex items-center justify-between px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#4F46E5] active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-manrope font-semibold text-lg text-on-surface">Leave Home</h1>
+</div>
+<div class="text-[#4F46E5] font-bold text-xl">Collective</div>
+</header>
+<main class="max-w-xl mx-auto px-6 pt-4 space-y-6">
+<!-- Hero Section: Editorial Status -->
+<section class="bg-surface-container-low rounded-xl p-6 text-center space-y-2 border border-outline-variant/15">
+<span class="text-on-surface-variant font-label text-sm uppercase tracking-widest">Final Ledger</span>
+<div class="flex items-baseline justify-center gap-2">
+<span class="text-primary font-headline text-4xl font-bold tracking-tight">₹14,250</span>
+</div>
+<p class="text-on-surface-variant font-body text-sm">Amount remaining to settle with roommates</p>
+<!-- Dynamic Status Bar -->
+<div class="mt-6 h-3 w-full bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="bg-primary w-2/3 h-full"></div>
+<div class="bg-surface-container-highest w-1/3 h-full"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-bold text-primary uppercase">66% Resolved</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">₹0 Goal</span>
+</div>
+</section>
+<!-- Asymmetric Bento Grid for Debt Items -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Item 1: You Owe (High Contrast Tertiary) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border-l-4 border-tertiary flex flex-col justify-between relative overflow-hidden">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Arjun" class="w-10 h-10 rounded-full object-cover" data-alt="Profile picture of Arjun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfq4gVjB76I4UZq1JftDrasZFqE2vPnOP93c-F0uVS1aSvk8XCgk-rsNqSwNIjafaspYQcCFGlohGk2vWt31TNKD24B1F8vTgPWA4yKNYZpCVTPqLVejsuYp4wYksWlGCbwmegBr5LyGipETQ0MrYWCwIO9eiqDoWwcxISEeNje2LdCMigSyVMk_7X28ewS_jw027WL16e8b4lCHUmt1M_NLayM_t__4Iw5sSrl8vimUYEzPKOnZ6lz8OCcKJny0xmCoJtVKRLoLzB"/>
+<div>
+<h3 class="text-on-surface font-title text-base font-semibold">Arjun K.</h3>
+<p class="text-tertiary font-label text-[10px] font-bold uppercase">Pending Payment</p>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<span class="text-on-surface-variant text-xs">Security Deposit Adjust.</span>
+<div class="text-on-surface font-headline text-xl font-bold mt-1">₹8,500</div>
+</div>
+<button class="mt-4 w-full bg-primary-container text-on-primary py-3 rounded-lg font-label font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+                    Pay via UPI
+                </button>
+</div>
+<!-- Item 2: You Collect (Secondary Green) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm border-l-4 border-secondary flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah" class="w-10 h-10 rounded-full object-cover" data-alt="Profile picture of Sarah" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzCbt3Etf4EzDIfrxhNDkqBRQFhsvQt3nhO9CxjmWpL1IIf7cXAZPIg60eiMkYeWUyaDaA6CzzqYipssT0Bsdp-jGnoYsTaiIQUkbnqRP3vClRgD9yKsi62H_v37-BNokbvSc87bLU4pA1EgaZlHI1v37czHoFmwq5XjSIm8h77C2IZpzwlWP5Nm_MkBPaoLa3qjHp6YZoHihCoxoBSW7-IjSjx8ARA37yOGbJzIPWbqmrzIW2suCxgmW_D2BU9aJDv4f9PBCrckv"/>
+<div>
+<h3 class="text-on-surface font-title text-base font-semibold">Sarah M.</h3>
+<p class="text-secondary font-label text-[10px] font-bold uppercase">You Collect</p>
+</div>
+</div>
+</div>
+<div class="mt-2">
+<span class="text-on-surface-variant text-xs">Wifi &amp; Electricity Share</span>
+<div class="text-on-surface font-headline text-xl font-bold mt-1">₹2,250</div>
+</div>
+<button class="mt-4 w-full bg-surface-container-high text-on-primary-fixed-variant py-3 rounded-lg font-label font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+                    Remind Sarah
+                </button>
+</div>
+<!-- Item 3: Resolved (Ghost state) -->
+<div class="bg-surface-container-low/50 rounded-xl p-5 border-l-4 border-outline-variant/30 opacity-60 flex flex-col justify-between md:col-span-2">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h3 class="text-on-surface-variant font-title text-base font-semibold line-through">Deepak R.</h3>
+<p class="text-secondary font-label text-[10px] font-bold uppercase">Settled</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-on-surface-variant text-xs">Furniture Buyback</span>
+<div class="text-on-surface-variant font-headline text-lg font-bold">₹3,500</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Settlement Summary Section -->
+<section class="space-y-4 pt-4">
+<h2 class="text-on-surface font-headline text-lg font-semibold px-1">Closing Summary</h2>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="p-5 flex justify-between items-center border-b border-outline-variant/10">
+<span class="text-on-surface-variant body-md">Total Dues to Roommates</span>
+<span class="text-tertiary font-bold">₹10,250</span>
+</div>
+<div class="p-5 flex justify-between items-center border-b border-outline-variant/10">
+<span class="text-on-surface-variant body-md">Pending Collections</span>
+<span class="text-secondary font-bold">₹4,250</span>
+</div>
+<div class="p-5 flex justify-between items-center bg-primary/5">
+<span class="text-on-surface font-bold">Net Final Balance</span>
+<span class="text-primary font-headline text-xl font-bold">₹6,000</span>
+</div>
+</div>
+</section>
+<!-- Final Status Indicator (Hidden until cleared) -->
+<div class="hidden flex items-center justify-center gap-3 p-6 bg-secondary-container/20 rounded-2xl border-2 border-dashed border-secondary/30">
+<div class="bg-secondary p-2 rounded-full">
+<span class="material-symbols-outlined text-on-secondary" data-icon="done_all">done_all</span>
+</div>
+<div>
+<p class="text-on-secondary-container font-headline font-bold">Final Balance: ₹0</p>
+<p class="text-on-secondary-container/80 text-xs">All accounts cleared. You are ready to move.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Actions Layer -->
+<div class="fixed bottom-0 left-0 w-full p-6 bg-white/80 backdrop-blur-xl border-t border-outline-variant/15 z-50">
+<div class="max-w-xl mx-auto flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-surface-variant text-[11px] font-medium justify-center mb-1">
+<span class="material-symbols-outlined text-xs" data-icon="info">info</span>
+                Please clear all dues to enable checkout
+            </div>
+<!-- Disabled State: Primary style with lower opacity -->
+<button class="w-full bg-primary/30 text-on-primary py-4 rounded-xl font-headline font-bold text-lg cursor-not-allowed flex items-center justify-center gap-3 shadow-lg shadow-primary/10">
+                Confirm &amp; Leave Home
+                <span class="material-symbols-outlined" data-icon="lock">lock</span>
+</button>
+</div>
+</div>
+<!-- Navigation Shell Placeholder (BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full hidden justify-around items-center px-4 pb-6 pt-3 bg-white/80 backdrop-blur-xl border-t border-[#c7c4d8]/15 z-50">
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-inter text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-inter text-[10px] font-medium">Payments</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-inter text-[10px] font-medium">Spaces</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#f1f3ff] text-[#4F46E5] rounded-2xl px-5 py-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+</body></html>

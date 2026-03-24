@@ -1,0 +1,536 @@
+// ============================================
+// Rental Living OS - Enterprise Database Schema
+// Designed for: Fintech-style shared living management
+// Database: SQLite (production: PostgreSQL recommended)
+// ============================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMERATIONS
+// ============================================
+
+enum MemberRole {
+  OWNER       // Full control, can delete home
+  ADMIN       // Can manage members, expenses, contracts
+  MEMBER      // Standard access
+  GUEST       // Limited access, view-only
+}
+
+enum ExpenseCategory {
+  GROCERIES
+  UTILITIES
+  RENT
+  DINING
+  REPAIRS
+  INTERNET
+  ELECTRICITY
+  WATER
+  GAS
+  CLEANING
+  TRANSPORT
+  ENTERTAINMENT
+  OTHERS
+}
+
+enum SplitType {
+  EQUAL       // Split equally among members
+  CUSTOM      // Custom amounts per member
+  PERCENTAGE  // Percentage-based split
+  EXACT       // Exact amounts specified
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  UPI
+  RAZORPAY
+  CASH
+  BANK_TRANSFER
+  OTHER
+}
+
+enum ContractStatus {
+  ACTIVE
+  EXPIRED
+  TERMINATED
+  PENDING_SIGNATURE
+  RENEWAL_DUE
+}
+
+enum NotificationType {
+  EXPENSE_ADDED
+  PAYMENT_RECEIVED
+  PAYMENT_REMINDER
+  SETTLEMENT_REQUEST
+  CONTRACT_EXPIRING
+  MEMBER_JOINED
+  MEMBER_LEFT
+  RENT_DUE
+  SYSTEM
+}
+
+enum HomeStatus {
+  ACTIVE
+  ARCHIVED
+  SUSPENDED
+}
+
+// ============================================
+// USER MANAGEMENT
+// ============================================
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  phone         String?  @unique
+  name          String?
+  avatar        String?  // URL to avatar image
+  fcmToken      String?  // Firebase Cloud Messaging token
+  upiId         String?  // User's UPI ID for payments
+  
+  // Verification
+  emailVerified DateTime?
+  phoneVerified DateTime?
+  
+  // Settings
+  defaultSplitType SplitType @default(EQUAL)
+  currency      String   @default("INR")
+  timezone      String   @default("Asia/Kolkata")
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lastActiveAt  DateTime?
+  
+  // Relations
+  homes         HomeMember[]
+  expenses      Expense[]          @relation("ExpenseCreator")
+  expenseSplits ExpenseSplit[]
+  paymentsFrom  Payment[]          @relation("PaymentFrom")
+  paymentsTo    Payment[]          @relation("PaymentTo")
+  notifications Notification[]
+  contracts     ContractSignature[]
+  houseRules    HouseRuleSignature[]
+  activities    Activity[]
+  
+  @@index([email])
+  @@index([phone])
+  @@map("users")
+}
+
+// ============================================
+// HOME MANAGEMENT
+// ============================================
+
+model Home {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  address     String?
+  city        String?
+  state       String?
+  pincode     String?
+  
+  // Home Details
+  type        String     @default("apartment") // apartment, pg, villa, etc.
+  totalRooms  Int?
+  status      HomeStatus @default(ACTIVE)
+  
+  // Rent Details
+  monthlyRent Int?
+  rentDueDate Int?       // Day of month (1-31)
+  securityDeposit Int?
+  
+  // Landlord Info
+  landlordName    String?
+  landlordPhone   String?
+  landlordEmail   String?
+  
+  // Invite System
+  inviteCode  String     @unique @default(cuid())
+  qrCodeUrl   String?
+  
+  // Timestamps
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  
+  // Relations
+  members     HomeMember[]
+  expenses    Expense[]
+  payments    Payment[]
+  contracts   Contract[]
+  houseRules  HouseRule[]
+  activities  Activity[]
+  
+  @@index([inviteCode])
+  @@map("homes")
+}
+
+model HomeMember {
+  id       String     @id @default(cuid())
+  homeId   String
+  userId   String
+  role     MemberRole @default(MEMBER)
+  
+  // Member-specific settings
+  nickname String?
+  color    String?     // Color code for UI
+  
+  // Balance tracking (running balance in this home)
+  balance  Float      @default(0) // Positive = owed money, Negative = owes money
+  
+  // Timestamps
+  joinedAt DateTime   @default(now())
+  leftAt   DateTime?
+  isActive Boolean    @default(true)
+  
+  // Relations
+  home     Home       @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([homeId, userId])
+  @@index([homeId])
+  @@index([userId])
+  @@map("home_members")
+}
+
+// ============================================
+// EXPENSE MANAGEMENT
+// ============================================
+
+model Expense {
+  id          String          @id @default(cuid())
+  homeId      String
+  addedBy     String
+  
+  // Expense Details
+  amount      Float
+  description String
+  category    ExpenseCategory @default(OTHERS)
+  
+  // Split Configuration
+  splitType   SplitType       @default(EQUAL)
+  
+  // Receipt/Proof
+  receiptUrl  String?
+  receiptPublicId String?     // Cloudinary public ID for deletion
+  
+  // Date
+  expenseDate DateTime        @default(now())
+  
+  // Recurring Expense
+  isRecurring Boolean         @default(false)
+  recurrenceInterval String?  // daily, weekly, monthly, yearly
+  nextDueDate DateTime?
+  parentExpenseId String?     // For recurring expenses, links to original
+  
+  // Timestamps
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  
+  // Soft Delete
+  deletedAt   DateTime?
+  
+  // Relations
+  home        Home            @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  creator     User            @relation("ExpenseCreator", fields: [addedBy], references: [id])
+  splits      ExpenseSplit[]
+  
+  @@index([homeId])
+  @@index([addedBy])
+  @@index([category])
+  @@index([expenseDate])
+  @@map("expenses")
+}
+
+model ExpenseSplit {
+  id          String   @id @default(cuid())
+  expenseId   String
+  userId      String
+  
+  // Split Amount
+  amountOwed  Float    // Amount this user owes for this expense
+  percentage  Float?   // Percentage of total (for percentage splits)
+  
+  // Payment Status
+  isPaid      Boolean  @default(false)
+  paidAt      DateTime?
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  expense     Expense  @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([expenseId, userId])
+  @@index([expenseId])
+  @@index([userId])
+  @@map("expense_splits")
+}
+
+// ============================================
+// SETTLEMENT & PAYMENTS
+// ============================================
+
+model Payment {
+  id              String        @id @default(cuid())
+  homeId          String
+  fromUserId      String
+  toUserId        String
+  
+  // Payment Details
+  amount          Float
+  status          PaymentStatus @default(PENDING)
+  method          PaymentMethod @default(UPI)
+  
+  // UPI Details
+  upiTransactionId String?
+  upiReferenceId  String?
+  
+  // Razorpay Integration
+  razorpayOrderId    String?    @unique
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  
+  // Idempotency
+  idempotencyKey  String?       @unique
+  
+  // Notes
+  notes           String?
+  
+  // Timestamps
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  completedAt     DateTime?
+  failedAt        DateTime?
+  
+  // Relations
+  home            Home          @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  fromUser        User          @relation("PaymentFrom", fields: [fromUserId], references: [id])
+  toUser          User          @relation("PaymentTo", fields: [toUserId], references: [id])
+  
+  @@index([homeId])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@index([status])
+  @@index([razorpayOrderId])
+  @@map("payments")
+}
+
+// ============================================
+// CONTRACT MANAGEMENT
+// ============================================
+
+model Contract {
+  id              String          @id @default(cuid())
+  homeId          String
+  
+  // Contract Details
+  title           String
+  type            String          @default("rent_agreement") // rent_agreement, house_rules, other
+  
+  // Document Storage
+  documentUrl     String?
+  documentPublicId String?        // Cloudinary public ID
+  
+  // Key Terms (for rent agreements)
+  startDate       DateTime
+  endDate         DateTime?
+  monthlyRent     Float?
+  securityDeposit Float?
+  noticePeriodDays Int?           // Notice period in days
+  
+  // Renewal
+  autoRenew       Boolean         @default(false)
+  renewalReminderDays Int?        // Days before expiry to send reminder
+  
+  // Status
+  status          ContractStatus  @default(PENDING_SIGNATURE)
+  
+  // Timestamps
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  signedAt        DateTime?
+  
+  // Relations
+  home            Home            @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  signatures      ContractSignature[]
+  
+  @@index([homeId])
+  @@index([status])
+  @@index([endDate])
+  @@map("contracts")
+}
+
+model ContractSignature {
+  id          String   @id @default(cuid())
+  contractId  String
+  userId      String
+  
+  // Signature Details
+  signedAt    DateTime @default(now())
+  ipAddress   String?
+  userAgent   String?
+  
+  // Digital Signature
+  signatureData String?  // Base64 encoded signature image
+  
+  // Relations
+  contract    Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([contractId, userId])
+  @@index([contractId])
+  @@map("contract_signatures")
+}
+
+// ============================================
+// HOUSE RULES
+// ============================================
+
+model HouseRule {
+  id          String              @id @default(cuid())
+  homeId      String
+  
+  // Rule Details
+  title       String
+  content     String              // Markdown content
+  
+  // Version Control
+  version     Int                 @default(1)
+  isActive    Boolean             @default(true)
+  
+  // Timestamps
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  
+  // Relations
+  home        Home                @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  signatures  HouseRuleSignature[]
+  
+  @@index([homeId])
+  @@map("house_rules")
+}
+
+model HouseRuleSignature {
+  id          String    @id @default(cuid())
+  houseRuleId String
+  userId      String
+  
+  // Agreement
+  agreedAt    DateTime  @default(now())
+  ipAddress   String?
+  
+  // Relations
+  houseRule   HouseRule @relation(fields: [houseRuleId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([houseRuleId, userId])
+  @@index([houseRuleId])
+  @@map("house_rule_signatures")
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
+model Notification {
+  id          String           @id @default(cuid())
+  userId      String
+  
+  // Notification Content
+  type        NotificationType
+  title       String
+  message     String
+  
+  // Related Entity
+  entityType  String?          // expense, payment, contract, etc.
+  entityId    String?
+  
+  // Status
+  isRead      Boolean          @default(false)
+  readAt      DateTime?
+  
+  // Action URL (deep link)
+  actionUrl   String?
+  
+  // Timestamps
+  createdAt   DateTime         @default(now())
+  
+  // Relations
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// ============================================
+// ACTIVITY LOG
+// ============================================
+
+model Activity {
+  id          String   @id @default(cuid())
+  homeId      String
+  userId      String
+  
+  // Activity Details
+  action      String   // created, updated, deleted, joined, left, etc.
+  entityType  String   // expense, payment, member, contract, etc.
+  entityId    String?
+  
+  // Change Details
+  oldValue    String?  // JSON stringified
+  newValue    String?  // JSON stringified
+  
+  // Metadata
+  metadata    String?  // JSON stringified additional data
+  
+  // Timestamp
+  createdAt   DateTime @default(now())
+  
+  // Relations
+  home        Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([homeId])
+  @@index([userId])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("activities")
+}
+
+// ============================================
+// SYSTEM CONFIGURATION
+// ============================================
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   // JSON stringified
+  description String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("system_configs")
+}

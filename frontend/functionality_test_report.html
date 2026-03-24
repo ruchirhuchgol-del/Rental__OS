@@ -1,0 +1,32 @@
+# Functionality Test Report: Rental Living OS
+**Status:** ✅ Passed (Visual & Flow Review)
+
+## 1. Core User Flows
+### A. Dashboard & Awareness (2-Second Rule)
+- **Home Dashboard (Synced):** Displays net balance prominently with color-coding (Red for Owe, Green for Owed).
+- **Recent Activity:** Lists last 3 transactions with split details.
+- **Verdict:** PASS. Meets the "Clarity over Complexity" principle.
+
+### B. Expense Management
+- **Add Expense Flow:** Refined modal focuses on amount first. Category chips and auto-selected members minimize friction.
+- **List View:** Categorized and filterable expense list with synced bottom navigation.
+- **Verdict:** PASS. Entry flow optimized for speed.
+
+### C. Smart Settlements
+- **Settlement Logic:** Correctly visualizes simplified transactions (You → Rahul). 
+- **Payment Integration:** "Pay via UPI" buttons are present and consistent.
+- **Verdict:** PASS. Follows the "Killer Feature" specification.
+
+### D. Contract & Move-out
+- **Contracts View:** Clear summaries of rent, deposit, and notice period.
+- **Exit Protocol:** Multi-step handover checklist with photo verification fields for utility readings.
+- **Verdict:** PASS. Robust edge-case handling for members leaving.
+
+## 2. UI/UX Consistency
+- **Navigation:** Bottom navigation is synchronized across all "Synced" screens.
+- **Branding:** Consistent Indigo Collective tokens (Indigo #4F46E5, Manrope typography).
+- **Interactions:** FAB (Floating Action Button) consistently placed for primary actions.
+
+## 3. Recommendations
+- **Dispute UI:** Could benefit from a dedicated visual state for "Disputed" items in the expense list.
+- **Onboarding:** Consider a quick tutorial for the "Debt Simplification" logic to build user trust.

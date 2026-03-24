@@ -1,0 +1,1039 @@
+// ============================================
+// Rental Living OS - SQLite Schema (Development)
+// Lightweight schema for local development
+// ============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// ENUMERATIONS
+// ============================================
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+  GUEST
+}
+
+enum ExpenseCategory {
+  GROCERIES
+  UTILITIES
+  RENT
+  DINING
+  REPAIRS
+  INTERNET
+  ELECTRICITY
+  WATER
+  GAS
+  CLEANING
+  TRANSPORT
+  ENTERTAINMENT
+  OTHERS
+}
+
+enum SplitType {
+  EQUAL
+  CUSTOM
+  PERCENTAGE
+  EXACT
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  UPI
+  RAZORPAY
+  CASH
+  BANK_TRANSFER
+  OTHER
+}
+
+enum ContractStatus {
+  ACTIVE
+  EXPIRED
+  TERMINATED
+  PENDING_SIGNATURE
+  RENEWAL_DUE
+}
+
+enum NotificationType {
+  EXPENSE_ADDED
+  PAYMENT_RECEIVED
+  PAYMENT_REMINDER
+  SETTLEMENT_REQUEST
+  CONTRACT_EXPIRING
+  MEMBER_JOINED
+  MEMBER_LEFT
+  RENT_DUE
+  SYSTEM
+}
+
+enum HomeStatus {
+  ACTIVE
+  ARCHIVED
+  SUSPENDED
+}
+
+// ============================================
+// USER MANAGEMENT
+// ============================================
+
+model User {
+  id            String   @id @default(cuid())
+  email         String?  @unique
+  phone         String?  @unique
+  name          String?
+  avatar        String?
+  fcmToken      String?
+  upiId         String?
+  
+  emailVerified DateTime?
+  phoneVerified DateTime?
+  
+  defaultSplitType SplitType @default(EQUAL)
+  currency      String   @default("INR")
+  timezone      String   @default("Asia/Kolkata")
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lastActiveAt  DateTime?
+  
+  homes         HomeMember[]
+  expenses      Expense[]          @relation("ExpenseCreator")
+  expenseSplits ExpenseSplit[]
+  paymentsFrom  Payment[]          @relation("PaymentFrom")
+  paymentsTo    Payment[]          @relation("PaymentTo")
+  notifications Notification[]
+  contracts     ContractSignature[]
+  houseRules    HouseRuleSignature[]
+  activities    Activity[]
+  
+  // Landlord Portal
+  landlord      Landlord?
+  
+  // Credit Score Integration
+  creditReports CreditReport[]
+  rentPaymentHistory RentPaymentHistory[]
+  creditBuildingSubscription CreditBuildingSubscription?
+  creditBureauSubmissions CreditBureauSubmission[]
+  
+  @@index([email])
+  @@index([phone])
+  @@map("users")
+}
+
+// ============================================
+// HOME MANAGEMENT
+// ============================================
+
+model Home {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  address     String?
+  city        String?
+  state       String?
+  pincode     String?
+  
+  type        String     @default("apartment")
+  totalRooms  Int?
+  status      HomeStatus @default(ACTIVE)
+  
+  monthlyRent     Int?
+  rentDueDate     Int?
+  securityDeposit Int?
+  
+  landlordName    String?
+  landlordPhone   String?
+  landlordEmail   String?
+  
+  inviteCode  String     @unique @default(cuid())
+  qrCodeUrl   String?
+  
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  
+  members     HomeMember[]
+  expenses    Expense[]
+  payments    Payment[]
+  contracts   Contract[]
+  houseRules  HouseRule[]
+  activities  Activity[]
+  
+  @@index([inviteCode])
+  @@map("homes")
+}
+
+model HomeMember {
+  id       String     @id @default(cuid())
+  homeId   String
+  userId   String
+  role     MemberRole @default(MEMBER)
+  
+  nickname String?
+  color    String?
+  
+  balance  Int      @default(0)
+  
+  joinedAt DateTime   @default(now())
+  leftAt   DateTime?
+  isActive Boolean    @default(true)
+  
+  home     Home       @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  user     User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([homeId, userId])
+  @@index([homeId])
+  @@index([userId])
+  @@map("home_members")
+}
+
+// ============================================
+// EXPENSE MANAGEMENT
+// ============================================
+
+model Expense {
+  id          String          @id @default(cuid())
+  homeId      String
+  addedBy     String
+  
+  amount      Int
+  description String
+  category    ExpenseCategory @default(OTHERS)
+  
+  splitType   SplitType       @default(EQUAL)
+  
+  receiptUrl  String?
+  receiptPublicId String?
+  
+  expenseDate DateTime        @default(now())
+  
+  isRecurring Boolean         @default(false)
+  recurrenceInterval String?
+  nextDueDate DateTime?
+  parentExpenseId String?
+  
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  
+  deletedAt   DateTime?
+  
+  home        Home            @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  creator     User            @relation("ExpenseCreator", fields: [addedBy], references: [id])
+  splits      ExpenseSplit[]
+  
+  @@index([homeId])
+  @@index([addedBy])
+  @@index([category])
+  @@index([expenseDate])
+  @@map("expenses")
+}
+
+model ExpenseSplit {
+  id          String   @id @default(cuid())
+  expenseId   String
+  userId      String
+  
+  amountOwed  Int
+  percentage  Float?
+  
+  isPaid      Boolean  @default(false)
+  paidAt      DateTime?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  expense     Expense  @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([expenseId, userId])
+  @@index([expenseId])
+  @@index([userId])
+  @@map("expense_splits")
+}
+
+// ============================================
+// SETTLEMENT & PAYMENTS
+// ============================================
+
+model Payment {
+  id              String        @id @default(cuid())
+  homeId          String
+  fromUserId      String
+  toUserId        String
+  
+  amount          Int
+  status          PaymentStatus @default(PENDING)
+  method          PaymentMethod @default(UPI)
+  
+  upiTransactionId String?
+  upiReferenceId  String?
+  
+  razorpayOrderId    String?    @unique
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  
+  idempotencyKey  String?       @unique
+  
+  notes           String?
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  completedAt     DateTime?
+  failedAt        DateTime?
+  
+  home            Home          @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  fromUser        User          @relation("PaymentFrom", fields: [fromUserId], references: [id])
+  toUser          User          @relation("PaymentTo", fields: [toUserId], references: [id])
+  
+  @@index([homeId])
+  @@index([fromUserId])
+  @@index([toUserId])
+  @@index([status])
+  @@index([razorpayOrderId])
+  @@map("payments")
+}
+
+// ============================================
+// CONTRACT MANAGEMENT
+// ============================================
+
+model Contract {
+  id              String          @id @default(cuid())
+  homeId          String
+  
+  title           String
+  type            String          @default("rent_agreement")
+  
+  documentUrl     String?
+  documentPublicId String?
+  
+  startDate       DateTime
+  endDate         DateTime?
+  monthlyRent     Int?
+  securityDeposit Int?
+  noticePeriodDays Int?
+  
+  autoRenew       Boolean         @default(false)
+  renewalReminderDays Int?
+  
+  status          ContractStatus  @default(PENDING_SIGNATURE)
+  
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  signedAt        DateTime?
+  
+  home            Home            @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  signatures      ContractSignature[]
+  
+  @@index([homeId])
+  @@index([status])
+  @@index([endDate])
+  @@map("contracts")
+}
+
+model ContractSignature {
+  id          String   @id @default(cuid())
+  contractId  String
+  userId      String
+  
+  signedAt    DateTime @default(now())
+  ipAddress   String?
+  userAgent   String?
+  
+  signatureData String?
+  
+  contract    Contract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([contractId, userId])
+  @@index([contractId])
+  @@map("contract_signatures")
+}
+
+// ============================================
+// HOUSE RULES
+// ============================================
+
+model HouseRule {
+  id          String              @id @default(cuid())
+  homeId      String
+  
+  title       String
+  content     String
+  
+  version     Int                 @default(1)
+  isActive    Boolean             @default(true)
+  
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  
+  home        Home                @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  signatures  HouseRuleSignature[]
+  
+  @@index([homeId])
+  @@map("house_rules")
+}
+
+model HouseRuleSignature {
+  id          String    @id @default(cuid())
+  houseRuleId String
+  userId      String
+  
+  agreedAt    DateTime  @default(now())
+  ipAddress   String?
+  
+  houseRule   HouseRule @relation(fields: [houseRuleId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([houseRuleId, userId])
+  @@index([houseRuleId])
+  @@map("house_rule_signatures")
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
+model Notification {
+  id          String           @id @default(cuid())
+  userId      String
+  
+  type        NotificationType
+  title       String
+  message     String
+  
+  entityType  String?
+  entityId    String?
+  
+  isRead      Boolean          @default(false)
+  readAt      DateTime?
+  
+  actionUrl   String?
+  
+  createdAt   DateTime         @default(now())
+  
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// ============================================
+// ACTIVITY LOG
+// ============================================
+
+model Activity {
+  id          String   @id @default(cuid())
+  homeId      String
+  userId      String
+  
+  action      String
+  entityType  String
+  entityId    String?
+  
+  oldValue    String?
+  newValue    String?
+  
+  metadata    String?
+  
+  createdAt   DateTime @default(now())
+  
+  home        Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([homeId])
+  @@index([userId])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("activities")
+}
+
+// ============================================
+// SYSTEM CONFIGURATION
+// ============================================
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("system_configs")
+}
+
+// ============================================
+// LANDLORD PORTAL (B2B Features)
+// ============================================
+
+enum LandlordSubscriptionPlan {
+  FREE
+  STARTER
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum PropertyType {
+  APARTMENT
+  HOUSE
+  PG
+  HOSTEL
+  VILLA
+  COMMERCIAL
+}
+
+enum PropertyStatus {
+  AVAILABLE
+  OCCUPIED
+  MAINTENANCE
+  INACTIVE
+}
+
+model Landlord {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  
+  // Business Information
+  businessName      String?
+  gstNumber         String?
+  panNumber         String?
+  aadhaarNumber     String?  // Encrypted
+  bankAccountNumber String?  // Encrypted
+  bankIfsc          String?
+  bankName          String?
+  
+  // Verification
+  isVerified        Boolean  @default(false)
+  verificationStatus String  @default("pending") // pending, submitted, verified, rejected
+  verificationDocuments String? // JSON array of document URLs
+  
+  // Subscription
+  subscriptionPlan  LandlordSubscriptionPlan @default(FREE)
+  subscriptionStart DateTime?
+  subscriptionEnd   DateTime?
+  
+  // Stats
+  totalProperties   Int      @default(0)
+  totalTenants      Int      @default(0)
+  totalRevenue      Int    @default(0)
+  rating            Float    @default(0)
+  reviewCount       Int      @default(0)
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  properties        Property[]
+  subscriptions     LandlordSubscription[]
+  payouts           LandlordPayout[]
+  
+  @@index([userId])
+  @@index([gstNumber])
+  @@map("landlords")
+}
+
+model Property {
+  id              String         @id @default(cuid())
+  landlordId      String
+  
+  // Property Details
+  name            String
+  type            PropertyType   @default(APARTMENT)
+  description     String?
+  
+  // Location
+  address         String
+  city            String
+  state           String
+  pincode         String
+  landmark        String?
+  latitude        Float?
+  longitude       Float?
+  
+  // Property Specifications
+  totalUnits      Int            @default(1)
+  availableUnits  Int            @default(1)
+  bedrooms        Int?
+  bathrooms       Int?
+  areaSqFt        Float?
+  furnished       String         @default("unfurnished") // unfurnished, semi-furnished, fully-furnished
+  
+  // Pricing
+  monthlyRent     Int
+  securityDeposit Int?
+  maintenanceFee  Int?
+  
+  // Amenities (stored as JSON)
+  amenities       String?        // ["wifi", "parking", "gym", "pool", "power_backup", "security", "cctv"]
+  
+  // Media
+  photos          String?        // JSON array of image URLs
+  videoUrl        String?
+  virtualTourUrl  String?
+  
+  // Status
+  status          PropertyStatus @default(AVAILABLE)
+  isListed        Boolean        @default(true)
+  
+  // Links to Homes created by tenants
+  homeId          String?        // Link to Home if tenants use the app
+  
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  
+  landlord        Landlord       @relation(fields: [landlordId], references: [id], onDelete: Cascade)
+  units           PropertyUnit[]
+  maintenance     PropertyMaintenance[]
+  
+  @@index([landlordId])
+  @@index([city])
+  @@index([status])
+  @@map("properties")
+}
+
+model PropertyUnit {
+  id              String       @id @default(cuid())
+  propertyId      String
+  unitNumber      String       // e.g., "A-101", "B-204"
+  
+  // Occupancy
+  currentTenantId String?
+  leaseStart      DateTime?
+  leaseEnd        DateTime?
+  monthlyRent     Int?
+  
+  status          PropertyStatus @default(AVAILABLE)
+  
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  
+  property        Property     @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  @@unique([propertyId, unitNumber])
+  @@index([propertyId])
+  @@map("property_units")
+}
+
+model PropertyMaintenance {
+  id              String   @id @default(cuid())
+  propertyId      String
+  
+  title           String
+  description     String
+  category        String   // plumbing, electrical, cleaning, repairs, appliances
+  
+  status          String   @default("pending") // pending, in_progress, completed, cancelled
+  priority        String   @default("normal") // low, normal, high, urgent
+  
+  estimatedCost   Int?
+  actualCost      Int?
+  
+  scheduledDate   DateTime?
+  completedDate   DateTime?
+  
+  vendorName      String?
+  vendorPhone     String?
+  notes           String?
+  
+  beforePhotos    String?   // JSON array
+  afterPhotos     String?   // JSON array
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  property        Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  
+  @@index([propertyId])
+  @@index([status])
+  @@map("property_maintenance")
+}
+
+model LandlordSubscription {
+  id              String                  @id @default(cuid())
+  landlordId      String
+  
+  plan            LandlordSubscriptionPlan
+  status          String                  @default("active") // active, cancelled, expired
+  
+  amount          Int
+  currency        String                  @default("INR")
+  
+  razorpayOrderId     String?
+  razorpayPaymentId   String?
+  razorpaySignature   String?
+  
+  startDate       DateTime
+  endDate         DateTime
+  
+  autoRenew       Boolean                 @default(true)
+  
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  
+  landlord        Landlord                @relation(fields: [landlordId], references: [id], onDelete: Cascade)
+  
+  @@index([landlordId])
+  @@index([status])
+  @@map("landlord_subscriptions")
+}
+
+model LandlordPayout {
+  id              String   @id @default(cuid())
+  landlordId      String
+  
+  amount          Int
+  status          String   @default("pending") // pending, processing, completed, failed
+  
+  // Payout Details
+  bankReference    String?
+  utrNumber        String?
+  
+  // Period
+  periodStart     DateTime
+  periodEnd       DateTime
+  
+  // Breakdown (JSON)
+  breakdown       String?  // { rentCollected: X, platformFee: Y, gst: Z, netPayout: W }
+  
+  createdAt       DateTime @default(now())
+  processedAt     DateTime?
+  
+  landlord        Landlord @relation(fields: [landlordId], references: [id], onDelete: Cascade)
+  
+  @@index([landlordId])
+  @@index([status])
+  @@map("landlord_payouts")
+}
+
+// ============================================
+// CREDIT SCORE INTEGRATION
+// ============================================
+
+enum CreditBureau {
+  CIBIL
+  EQUIFAX
+  EXPERIAN
+  CRIF_HIGH_MARK
+}
+
+enum CreditReportStatus {
+  PENDING
+  FETCHING
+  COMPLETED
+  FAILED
+}
+
+model CreditReport {
+  id              String             @id @default(cuid())
+  userId          String
+  
+  // Bureau Information
+  bureau          CreditBureau
+  reportId        String?            // Bureau's report ID
+  
+  // Credit Score
+  score           Int?
+  scoreRange      String?            // poor, fair, good, excellent
+  
+  // Report Data (JSON)
+  reportData      String?            // Full report data
+  
+  // Status
+  status          CreditReportStatus @default(PENDING)
+  errorMessage    String?
+  
+  // Consent
+  consentGiven    Boolean            @default(false)
+  consentAt       DateTime?
+  consentIp       String?
+  
+  // Validity
+  validUntil      DateTime?
+  
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  
+  user            User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, bureau, createdAt])
+  @@index([userId])
+  @@index([bureau])
+  @@map("credit_reports")
+}
+
+model RentPaymentHistory {
+  id              String   @id @default(cuid())
+  userId          String
+  homeId          String?
+  
+  // Payment Details
+  paymentDate     DateTime
+  amount          Int
+  dueDate         DateTime
+  
+  // Status
+  status          String   @default("on_time") // on_time, late, partial, missed
+  daysLate        Int      @default(0)
+  
+  // Verification
+  isVerified      Boolean  @default(false)
+  verificationSource String? // upi, bank_transfer, cash
+  
+  // Credit Bureau Reporting
+  reportedToBureau Boolean @default(false)
+  reportedAt      DateTime?
+  bureauReference  String?
+  
+  // Reference
+  paymentId       String?  // Link to Payment model
+  
+  createdAt       DateTime @default(now())
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([status])
+  @@index([reportedToBureau])
+  @@map("rent_payment_history")
+}
+
+model CreditBuildingSubscription {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  
+  status          String   @default("active") // active, paused, cancelled
+  
+  // Plan Details
+  planType        String   @default("basic") // basic, premium
+  
+  // Consent for bureau reporting
+  reportingConsent Boolean @default(false)
+  consentAt       DateTime?
+  
+  // Stats
+  paymentsReported Int    @default(0)
+  scoreImprovement Int    @default(0)
+  
+  startDate       DateTime @default(now())
+  endDate         DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@map("credit_building_subscriptions")
+}
+
+model CreditBureauSubmission {
+  id              String       @id @default(cuid())
+  userId          String
+  
+  bureau          CreditBureau
+  submissionType  String       // rent_payment, payment_history
+  
+  // Batch Information
+  batchId         String
+  
+  // Data Submitted (JSON)
+  submittedData   String
+  
+  // Response
+  status          String       @default("pending") // pending, accepted, rejected
+  responseCode    String?
+  responseMessage String?
+  acknowledgementId String?
+  
+  submittedAt     DateTime     @default(now())
+  processedAt     DateTime?
+  
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([bureau])
+  @@index([batchId])
+  @@map("credit_bureau_submissions")
+}
+
+// ============================================
+// E-SIGNING & LEGAL COMPLIANCE
+// ============================================
+
+enum ESignProvider {
+  DOCUSIGN
+  ADOBE_SIGN
+  SIGNNOW
+  INTERNAL_AADHAAR
+}
+
+enum ESignDocumentStatus {
+  DRAFT
+  PENDING_SIGNATURES
+  PARTIALLY_SIGNED
+  COMPLETED
+  EXPIRED
+  CANCELLED
+}
+
+model ESignDocument {
+  id              String              @id @default(cuid())
+  homeId          String?
+  contractId      String?             // Link to existing Contract
+  
+  // Document Details
+  title           String
+  type            String              @default("rent_agreement") // rent_agreement, leave_license, addendum, notice
+  description     String?
+  
+  // Document Content
+  originalUrl     String?             // Original document URL
+  signedUrl       String?             // Final signed document URL
+  
+  // Template
+  templateId      String?
+  templateData    String?             // JSON with placeholders
+  
+  // E-Sign Provider
+  provider        ESignProvider       @default(INTERNAL_AADHAAR)
+  providerDocumentId String?          // External provider's document ID
+  
+  // Status
+  status          ESignDocumentStatus @default(DRAFT)
+  
+  // Validity
+  validFrom       DateTime?
+  validUntil      DateTime?
+  
+  // Legal Details
+  stampDutyPaid   Boolean             @default(false)
+  stampDutyAmount Int?
+  stampPaperNumber String?
+  
+  // Notifications
+  remindersSent   Int                 @default(0)
+  lastReminderAt  DateTime?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  completedAt     DateTime?
+  
+  signatures      ESignSignature[]
+  auditLogs       ESignAuditLog[]
+  
+  @@index([homeId])
+  @@index([contractId])
+  @@index([status])
+  @@map("e_sign_documents")
+}
+
+model ESignSignature {
+  id              String   @id @default(cuid())
+  documentId      String
+  userId          String
+  
+  // Signer Details
+  signerName      String
+  signerEmail     String?
+  signerPhone     String?
+  signerRole      String   @default("tenant") // landlord, tenant, witness, guarantor
+  
+  // Signature
+  signatureUrl    String?  // Signature image URL
+  signatureData   String?  // Base64 or coordinates
+  
+  // Verification
+  aadhaarVerified Boolean  @default(false)
+  aadhaarHash     String?
+  otpVerified     Boolean  @default(false)
+  
+  // Status
+  status          String   @default("pending") // pending, signed, declined
+  signedAt        DateTime?
+  declinedAt      DateTime?
+  declineReason   String?
+  
+  // Location & Device
+  ipAddress       String?
+  userAgent       String?
+  geoLocation     String?
+  
+  // Provider
+  providerSignerId String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  document        ESignDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  
+  @@unique([documentId, userId])
+  @@index([documentId])
+  @@index([userId])
+  @@index([status])
+  @@map("e_sign_signatures")
+}
+
+model ESignAuditLog {
+  id              String   @id @default(cuid())
+  documentId      String
+  
+  action          String   // created, viewed, signed, declined, reminder_sent, completed
+  actorId         String?  // User who performed action
+  actorType       String?  // system, landlord, tenant, witness
+  
+  details         String?  // JSON with additional details
+  
+  ipAddress       String?
+  userAgent       String?
+  
+  createdAt       DateTime @default(now())
+  
+  document        ESignDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  
+  @@index([documentId])
+  @@index([action])
+  @@map("e_sign_audit_logs")
+}
+
+model LegalTemplate {
+  id              String   @id @default(cuid())
+  
+  name            String
+  type            String   // rent_agreement, leave_license, eviction_notice, addendum
+  jurisdiction    String   @default("maharashtra") // State-specific templates
+  
+  content         String   // Template with placeholders
+  
+  isDefault       Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  
+  // Variables (JSON array)
+  variables       String?  // [{name: "landlord_name", type: "text", required: true}]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([type])
+  @@index([jurisdiction])
+  @@map("legal_templates")
+}

@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: always
+    environment:
+      - DATABASE_URL=file:./dev.db
+    volumes:
+      - .env:/app/.env
+      - ./prisma/dev.db:/app/prisma/dev.db

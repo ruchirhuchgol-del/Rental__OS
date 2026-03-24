@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rental Living OS - Expenses</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#6bff8f",
+              "secondary-container": "#6bff8f",
+              "surface-tint": "#4d44e3",
+              "background": "#f9f9ff",
+              "inverse-primary": "#c3c0ff",
+              "outline": "#777587",
+              "tertiary": "#960014",
+              "on-secondary": "#ffffff",
+              "on-tertiary-container": "#ffd0cc",
+              "primary-container": "#4f46e5",
+              "on-primary-fixed-variant": "#3323cc",
+              "on-secondary-fixed": "#002109",
+              "surface-dim": "#d3daef",
+              "on-primary-container": "#dad7ff",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#e2dfff",
+              "outline-variant": "#c7c4d8",
+              "tertiary-fixed": "#ffdad7",
+              "on-primary-fixed": "#0f0069",
+              "on-error-container": "#93000a",
+              "on-background": "#141b2b",
+              "surface-container-highest": "#dce2f7",
+              "on-secondary-fixed-variant": "#005321",
+              "on-tertiary-fixed-variant": "#930013",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "on-primary": "#ffffff",
+              "secondary": "#006e2f",
+              "inverse-on-surface": "#edf0ff",
+              "tertiary-container": "#bc1d25",
+              "inverse-surface": "#293040",
+              "on-secondary-container": "#007432",
+              "on-error": "#ffffff",
+              "surface": "#f9f9ff",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "primary": "#3525cd",
+              "on-surface": "#141b2b",
+              "error": "#ba1a1a",
+              "surface-variant": "#dce2f7",
+              "surface-container": "#e9edff",
+              "primary-fixed-dim": "#c3c0ff",
+              "secondary-fixed-dim": "#4ae176",
+              "surface-container-low": "#f1f3ff",
+              "surface-container-high": "#e1e8fd",
+              "on-tertiary-fixed": "#410004",
+              "on-surface-variant": "#464555",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top AppBar (Using COMPONENTS_15) -->
+<header class="flex justify-between items-center w-full px-6 py-4 sticky top-0 z-50 bg-[#f9f9ff] dark:bg-slate-950">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/15">
+<img alt="User Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoa4qQ_vEYhQjNTLXzCWsqulh3AGIAvXWh8j0hwvlehMdkNSkL4qRLMDnBi9b67RDGBQfd6UUN-Df06aGBgh-BbmuSZWYBH-lKIMksU4kmB_itgj5FJP44PTm4IFNFUY6fMFmBJFQKKJlxkqShPGyvclqzPK6IkTq6cbojEI5DpdxVnz7HZWFcmsfazApamTa5gExwSspU2tg5kWuxh6iDoE-_MMruQxHgGdp6YK9-g8oSyjztKTXToDfhlnmkpTuYvYEWSt1SHKGl"/>
+</div>
+<h1 class="font-['Manrope'] font-bold text-xl text-[#3525cd] dark:text-[#4f46e5]">Rental Living OS</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-[#3525cd] dark:text-[#4f46e5] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-8 pb-32 px-6">
+<!-- Editorial Header Section -->
+<section class="mb-8">
+<span class="text-primary font-semibold text-xs tracking-widest uppercase mb-1 block">Overview</span>
+<h2 class="font-headline text-3xl font-bold tracking-tight text-on-surface">Expenses</h2>
+<div class="mt-4 flex items-baseline gap-2">
+<span class="font-headline text-4xl text-primary font-bold">₹12,450</span>
+<span class="text-on-surface-variant text-sm font-medium">total this month</span>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="mb-8 space-y-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none text-on-surface-variant group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-4 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/60" placeholder="Search transactions..." type="text"/>
+</div>
+<!-- Horizontal Filter Scroll -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar -mx-6 px-6">
+<button class="flex-none px-5 py-2.5 rounded-full bg-primary text-on-primary text-sm font-semibold shadow-lg shadow-primary/20">All</button>
+<button class="flex-none px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">Groceries</button>
+<button class="flex-none px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">Utilities</button>
+<button class="flex-none px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">Rent</button>
+<button class="flex-none px-5 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">Repairs</button>
+</div>
+</section>
+<!-- Expense List -->
+<div class="space-y-4">
+<!-- Expense Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 relative overflow-hidden flex flex-col gap-3 shadow-sm group active:scale-[0.98] transition-transform duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-full my-4"></div>
+<div class="flex justify-between items-start">
+<div class="space-y-0.5">
+<h3 class="font-headline font-semibold text-on-surface leading-tight">Monthly Groceries - DMart</h3>
+<p class="text-xs text-on-surface-variant">Paid by <span class="font-semibold text-on-surface">Ananya Sharma</span></p>
+</div>
+<div class="text-right">
+<span class="font-headline font-bold text-lg text-on-surface">₹4,200</span>
+<div class="flex items-center gap-1 justify-end mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="groups">groups</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Split between 3</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 mt-1 border-t border-outline-variant/10">
+<span class="text-[10px] font-medium text-on-surface-variant/70 uppercase tracking-wider">Today, 2:45 PM</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCivmdnZO9fWKHvzFJnaAPJCuZ0DMlre6cb98Y5kWDExHsnh4fIoHIpVZ4qWg9IFgnJXHngIW9vtNefsBW1MpcW-5a0Ns7NQ0SbyhZSXNYCDQq8Fbp4PLkQZ96FLYD-ORK-EQcaj8LvW1o6meOcU6ngc07Cc6xXM7vrHJ9vgDk3NWZDBNIYK5ZPqDSp0kF6Rii8KRUORa945luZvpEGxqDTMUtwx-jBNmJXRUxkCkmtz-EkDG8m_68mIq_Rc-kVPhVhjGJ845PEvkUZ"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ1RyOxnVPGtvqnhBdMYDzoAC9DEX_qDH4h7CVxTG-8wRFMg_2b7NF6_UWH8aQLB3E8vsZZHO79Bdh1ecPBRP44Z9cOAzAEjsoNoeKTolCAtNxsAEJOnFFxA3IWyiMRQ0O7VQTOqRRPpr-TsLPGCvMwCyAIiQXVJ6ANw1jO82hnfnmprQaQH2wkyUkc6FraGlORNm-zfC5-Y0VW2evfy4CoMuyu2B1XF2J5rrpehR4jzqbrjWD9doQwhfI2pIfqB57mTGwxAJOAzBn"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-primary-container text-[8px] flex items-center justify-center text-white font-bold">+1</div>
+</div>
+</div>
+</div>
+<!-- Expense Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 relative overflow-hidden flex flex-col gap-3 shadow-sm group active:scale-[0.98] transition-transform duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary rounded-full my-4"></div>
+<div class="flex justify-between items-start">
+<div class="space-y-0.5">
+<h3 class="font-headline font-semibold text-on-surface leading-tight">Internet Bill - June</h3>
+<p class="text-xs text-on-surface-variant">Paid by <span class="font-semibold text-on-surface">You</span></p>
+</div>
+<div class="text-right">
+<span class="font-headline font-bold text-lg text-on-surface">₹1,199</span>
+<div class="flex items-center gap-1 justify-end mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="groups">groups</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Split between 3</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 mt-1 border-t border-outline-variant/10">
+<span class="text-[10px] font-medium text-on-surface-variant/70 uppercase tracking-wider">Yesterday</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOVTDAUrZTx2Xy_knLe0Qhj9h1YV5O_As7KVtjg2OuqUzBkAMilVZv5vob-IDg-fcsflhP2qaBjwaIejArIOAu-b5ZUOCNxKXUqqP8A_9QJo3zIJsXhK0zHyKu_tqp6nCwYilyQltvVLDc-aiNUX0DA8f10UEJepdPl01LRJgAUSdb3-ewkR16YuAovKKDIyNe-fHObKq-UMYSWVzE48V7vSeQAB-aHHu5ScnL3vWW0UWFYwrQHP3faogSiZ3OeV80CscnLAYXyIXo"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb7rSYAKrO45Kt5vFT696oavj4pC9XCw0Fe-w4Lzv-kMxuy2hr8JB7hcBdr-WwFJ4GtNJyUnYPSGuM-675jiQ6AshDbg1nuPdMIK3e8ZZc75onBVth_sFS0dD3YC3nKJZLwqI3N3Blw4nmYL0j1OK6pA5v377GAluiFtU4I2D1cOgh5F1ZbOATsXqpusiHQ7P2rMNy8gFC2KX-_gfh994DjMiiloudve-9Hfx4T7Twz7ugSsId-0PVZUd1Mkpmr-rhya8kXAPJrCA5"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXi1BU1P6Ibp-Qitn254_cXpiNwdcOB1soXixSEAztAn2i1ZRgFAMiDi4fRjPJHt_Wa_3-J4oSA_zEW4t3uua_chaIhOhKL8V8euDfgAjiK3Y6qL-ZRNC3oP3H5ouKu_DXLOm_ENoSywqo1l5OaX1wThbBvLkeK0kzFpNyhLKANmnXdAc8rPZuXLEcD2c456jncyqdsrTG9Yj9YH1G6b66YzLBwM1dTTpGjoALhVq6HnSW4RAqkS2QYI5hihqiX1a4L0VhuxNLGSDr"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Expense Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 relative overflow-hidden flex flex-col gap-3 shadow-sm group active:scale-[0.98] transition-transform duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-full my-4"></div>
+<div class="flex justify-between items-start">
+<div class="space-y-0.5">
+<h3 class="font-headline font-semibold text-on-surface leading-tight">Electricity - BESCOM</h3>
+<p class="text-xs text-on-surface-variant">Paid by <span class="font-semibold text-on-surface">Rahul Verma</span></p>
+</div>
+<div class="text-right">
+<span class="font-headline font-bold text-lg text-on-surface">₹2,850</span>
+<div class="flex items-center gap-1 justify-end mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="groups">groups</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Split between 3</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 mt-1 border-t border-outline-variant/10">
+<span class="text-[10px] font-medium text-on-surface-variant/70 uppercase tracking-wider">12 June 2024</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOma5MQtdP1UoOuuvhDHpYKWgIdtKFFCEK6iRR9hpj8q-y1AVtJWeMp7UtFEeQjExxhAlRjxWn0EGqXpxuXCR1QbcutCuutjTPCLybFx8iyDvya6wF2_2hnM2mRYxetzerJv6BKAGB9-pxLLM4Oh9fWgTOP-I0PVGX9nN-2LzNlt8aKGxmGoZWWRB4dntq7A99OPeiyh4ZuCfPrkCCvGATnXb2ZeIMTzyoNk3m5_pvvVIPjnZ-3vVuAmnFeQXCniUxYo6EvH64B1Bc"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMg85IQnLboNBU2fG4MquBepnpo3dXXwVXo3a9y4a8w37lU6RVhVlpLrVWztQbzMIo1TozOvWjn3j-QY5eDrQeeCzSaN8vbKxQzxD41KFxORfDa1ufxmc6O6BxK5OtqIZndQ_CuwHfy8AwIpDvYkSC6XofDqe3C8VrFB32OvSFO-YQSGb4QPgYHKBUajfTlKr2AinMrt9PeCkxf3gdYkqiGbzstSlINlaQ_4zVpb5IttMD6v8fMv9fvNt4_EAHzMpLw-W6GU5a4btU"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Expense Item 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 relative overflow-hidden flex flex-col gap-3 shadow-sm group active:scale-[0.98] transition-transform duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary rounded-full my-4"></div>
+<div class="flex justify-between items-start">
+<div class="space-y-0.5">
+<h3 class="font-headline font-semibold text-on-surface leading-tight">Plumbing Repairs</h3>
+<p class="text-xs text-on-surface-variant">Paid by <span class="font-semibold text-on-surface">Ananya Sharma</span></p>
+</div>
+<div class="text-right">
+<span class="font-headline font-bold text-lg text-on-surface">₹650</span>
+<div class="flex items-center gap-1 justify-end mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant" data-icon="groups">groups</span>
+<span class="text-[10px] font-medium text-on-surface-variant">Split between 3</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 mt-1 border-t border-outline-variant/10">
+<span class="text-[10px] font-medium text-on-surface-variant/70 uppercase tracking-wider">10 June 2024</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDroxpEKoO0Ry1GTrULxNlFGxJhXETZRbz_AJ1JqMZ6B8S_S3BSPP5VnxkTPyWMAiTFk5q8yv5hDkrOxZ65ytLpJc3CKvdd-fcPXGIzTxCv4ochScILyyfmH74BodGwoEk8lQtURS0AyJlN0_QgVJXaUbzQWnN-q0ufICwXCpEkdKyTd64gFL5N7pa19DoH-VZOaIPgLJegCaDZ5YDRuDKUPASqmzNcJ2_cqhsuFOiRHIato-C8M9C3SSaDpGYPxJ0DyzUWNU71J2iB"/>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface-container-lowest bg-primary-container text-[8px] flex items-center justify-center text-white font-bold">+2</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-2xl shadow-xl shadow-primary/30 flex items-center justify-center z-50 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- Bottom Navigation Bar (Using COMPONENTS_15) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-white/80 dark:bg-slate-900/80 backdrop-blur-3xl border-t border-[#c7c4d8]/15 shadow-[0_-8px_32px_rgba(20,27,43,0.06)] rounded-t-[1.5rem]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#f1f3ff] dark:bg-[#4f46e5]/20 text-[#3525cd] dark:text-[#e1e8fd] rounded-2xl px-3 py-1.5 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Settle</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Members</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-[#4f46e5] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Inter'] font-medium text-[10px] uppercase tracking-wider">Contracts</span>
+</a>
+</nav>
+</body></html>

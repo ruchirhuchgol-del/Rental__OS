@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary": "#960014",
+              "inverse-surface": "#293040",
+              "surface-tint": "#4d44e3",
+              "secondary-fixed": "#6bff8f",
+              "on-primary-container": "#dad7ff",
+              "surface-dim": "#d3daef",
+              "on-secondary-container": "#007432",
+              "surface-container": "#e9edff",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#141b2b",
+              "surface-bright": "#f9f9ff",
+              "surface-container-low": "#f1f3ff",
+              "secondary-container": "#6bff8f",
+              "primary-fixed": "#e2dfff",
+              "background": "#f9f9ff",
+              "inverse-on-surface": "#edf0ff",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e1e8fd",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#dce2f7",
+              "on-secondary-fixed-variant": "#005321",
+              "outline": "#777587",
+              "on-surface-variant": "#464555",
+              "tertiary-fixed": "#ffdad7",
+              "surface-variant": "#dce2f7",
+              "on-tertiary-container": "#ffd0cc",
+              "on-primary-fixed": "#0f0069",
+              "on-background": "#141b2b",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#410004",
+              "tertiary-container": "#bc1d25",
+              "on-primary-fixed-variant": "#3323cc",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "primary": "#3525cd",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#4ae176",
+              "primary-fixed-dim": "#c3c0ff",
+              "on-tertiary-fixed-variant": "#930013",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#c3c0ff",
+              "primary-container": "#4f46e5",
+              "secondary": "#006e2f",
+              "outline-variant": "#c7c4d8",
+              "on-secondary-fixed": "#002109"
+            },
+            fontFamily: {
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .asymmetric-shape {
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#f9f9ff] dark:bg-slate-950 flex items-center justify-between px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="text-[#4F46E5] dark:text-[#818CF8] hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-manrope font-semibold text-lg dark:text-slate-100">Leave Home</h1>
+</div>
+<div class="text-[#4F46E5] font-bold text-xl">
+<span class="material-symbols-outlined" data-icon="home_work">home_work</span>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Section: The "Concierge" Intro -->
+<section class="relative px-6 pt-8 pb-12 bg-primary-container text-on-primary-container overflow-hidden asymmetric-shape">
+<div class="relative z-10">
+<span class="label-md uppercase tracking-widest opacity-80 font-semibold">Exit Protocol</span>
+<h2 class="font-headline text-4xl font-bold leading-tight mt-2 mb-4">Moving out? <br/>Let’s close shop.</h2>
+<p class="body-md text-on-primary-container/90 max-w-[280px]">We’ll guide you through the final steps to ensure a smooth transition from your current residence.</p>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-16 -top-16 w-64 h-64 bg-primary rounded-full blur-3xl opacity-40"></div>
+</section>
+<!-- Process Bento Grid -->
+<section class="px-6 -mt-8 relative z-20 grid grid-cols-2 gap-4">
+<!-- Step 1: Debt -->
+<div class="col-span-2 bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/15 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<h3 class="title-md text-on-surface">1. Settle all debts</h3>
+<p class="body-md text-on-surface-variant mt-1">Clear outstanding balances with roommates and the property owner.</p>
+</div>
+</div>
+<!-- Step 2: History -->
+<div class="col-span-1 bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<h3 class="label-md font-bold text-on-surface">2. Archive</h3>
+<p class="text-[11px] text-on-surface-variant leading-tight mt-1">Download your full payment &amp; contract history.</p>
+</div>
+</div>
+<!-- Step 3: Final -->
+<div class="col-span-1 bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+</div>
+<div>
+<h3 class="label-md font-bold text-on-surface">3. Handover</h3>
+<p class="text-[11px] text-on-surface-variant leading-tight mt-1">Submit digital key return and move-out survey.</p>
+</div>
+</div>
+</section>
+<!-- Balance Summary Section -->
+<section class="mt-8 px-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="headline-sm text-on-surface">Outstanding Balance</h2>
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary text-[10px] font-bold rounded-full uppercase tracking-tighter">Action Required</span>
+</div>
+<!-- Total Balance Card -->
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden">
+<div class="relative z-10">
+<p class="label-md text-on-surface-variant font-medium">You currently owe</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-headline text-4xl font-bold text-tertiary">₹12,450</span>
+</div>
+</div>
+<!-- Abstract Pattern background -->
+<div class="absolute right-0 top-0 h-full w-1/3 opacity-10 pointer-events-none">
+<img alt="Abstract geometric pattern" class="h-full w-full object-cover" data-alt="Abstract subtle geometric pattern for background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7niN3jEXfvrZIOFwkOmAfFzcyOE_Ge-ss0r3cr76FUdH2FFBDrCK7zIIVGdF9cLNfp9pHMJIwOqoL7QJgznovEWYonLoRvNB3stITGaxqI_JfvWqtL4S1xQiZokQ1omtXr0spXQ2hzz6zKfczK6amdkOzgRmYJlxKJH1dF4qDRPGWKw13KdE-1TfLuQMjNeJutPaWNL8CUrWpZq4tmd0ss699I_UeF6AggUIdRzPzCDD3-uEBBxmma5TrOV22ubtt-N200T1vxjeX"/>
+</div>
+</div>
+<!-- List of People (No Divider Pattern) -->
+<div class="mt-4 space-y-3">
+<!-- Person 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border-l-4 border-tertiary">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Portrait of a young man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8ejOgWec-eOkYUuprH4-uiPzyVUTb5Hp0z9Hd0HoipRd1oZe41CrsWqQbAUVjbDb0hJ3RTF-LdkApqZloL0kBFfElsIZAumgdmRTxjvv6Bpo9w1zT_4D5qmnuRPoWzo1C_bQkwI-pLecy_gyNFKk81WggVzV5xjJ5xNhs4qrJumXMX-YfYXacyG92xK_rAi79-_OOHtUuyttOIDoJuIYvIKzicSICai72Mra0sF2oGHPillTrgW3SSxCKeP-bQITSkbMN-SncIbR8"/>
+</div>
+<div>
+<p class="title-md text-on-surface leading-none">Arjun Mehta</p>
+<p class="label-md text-on-surface-variant mt-1">Electricity Bill • Aug</p>
+</div>
+</div>
+<p class="title-md text-tertiary font-bold">₹2,450</p>
+</div>
+<!-- Person 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border-l-4 border-tertiary">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Portrait of a young woman with long hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDalJKmP8cN6OQ4kFRWEZcUXxRPqpufO1gOJYhclXWWvhYQQp11jStYCekeLQ2jfaP-ADxE3sizeBBWUzXzjeTDrEWEdkkLpATPnnFaOiTFY-qQF5RCV1v2gWmEFDHvBC4mBDl8opcjAawwuZ7vRyk82R35qHjkC9MN_ACGqqX6gbIw17sPpPWzpW8Z6ienlRs2pl5v3UIywGOxA2AZXRooJGchHZOLV9_vXJUlOiZ5u11ZuelmE5_SrgW045QQitqLHdzMNu4SEXMg"/>
+</div>
+<div>
+<p class="title-md text-on-surface leading-none">Priya Sharma</p>
+<p class="label-md text-on-surface-variant mt-1">Property Manager • Rent</p>
+</div>
+</div>
+<p class="title-md text-tertiary font-bold">₹10,000</p>
+</div>
+<!-- Person 3 (Owed) - Just to show variety -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border-l-4 border-secondary">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dim overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Portrait of a man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiiPEkCVoSyfBLPmyIjj_y2N63m16mkbikeYzp6YpXJHmIRCWAITnxJJru80a9S4MgEKam37GyghbPy0SHYOJSUHdZGsG7NxyXV1uHmmmnoN5_vXPpL1lRRgTJYOxfRN8CFRQgv-DvVG76PH8bPieum6vChqsBNyPgdYpJwB-VJvJyXpQWGBG1ma5BmP4ezhS1K8uEcUZg4RlWrZ3wDvPVITowWUufT2SquDxBel-yZl3MLhbLaettIVh96dlMcVi9i6dbSN7a1Xls"/>
+</div>
+<div>
+<p class="title-md text-on-surface leading-none">Vikram Singh</p>
+<p class="label-md text-on-surface-variant mt-1">Security Deposit Return</p>
+</div>
+</div>
+<p class="title-md text-secondary font-bold">₹45,000</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full px-6 pb-8 pt-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-outline-variant/15 z-50">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-headline font-bold text-lg shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
+            Start Settlement
+            <span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+<p class="text-center text-[11px] text-on-surface-variant mt-3 font-medium">Proceeding will lock new expenses for this home.</p>
+</div>
+<!-- Hidden BottomNavBar for structure (as per JSON, but suppressed for task-focused flow) -->
+<!-- Applying "Shell Visibility & Relevance (THE FILTER)" Rule: Supress nav for task-focused page -->
+<nav class="hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-8px_32px_rgba(20,27,43,0.06)] rounded-t-3xl border-t border-[#c7c4d8]/15">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-inter text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-inter text-[10px] font-medium">Payments</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-inter text-[10px] font-medium">Spaces</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#f1f3ff] dark:bg-[#4F46E5]/20 text-[#4F46E5] dark:text-[#818CF8] rounded-2xl px-5 py-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+</body></html>
